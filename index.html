@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0F291E" />
+  <meta name="description" content="Informe Preliminar de Gestión Administrativa, Enero–Octubre 2026. Condominio Parque Residencial Terrazas de la Sierra." />
+  <title>Informe Preliminar de Gestión · Terrazas de la Sierra 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Marca de agua diagonal muy sutil -->
+  <div class="watermark" aria-hidden="true">
+    <span>Informe Preliminar Verificado • Terrazas de la Sierra 2026</span>
+    <span>Informe Preliminar Verificado • Terrazas de la Sierra 2026</span>
+    <span>Informe Preliminar Verificado • Terrazas de la Sierra 2026</span>
+    <span>Informe Preliminar Verificado • Terrazas de la Sierra 2026</span>
+    <span>Informe Preliminar Verificado • Terrazas de la Sierra 2026</span>
+    <span>Informe Preliminar Verificado • Terrazas de la Sierra 2026</span>
+  </div>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="#inicio" aria-label="Ir al inicio del informe">
+        <span class="brand__mark"><i data-lucide="building-2"></i></span>
+        <span class="brand__text">
+          <strong>Terrazas de la Sierra</strong>
+          <small>Informe de gestión 2026</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="#inicio" class="nav__link active">Resumen</a>
+        <a href="#verificacion" class="nav__link">Verificación</a>
+        <a href="#financiero" class="nav__link">Finanzas</a>
+        <a href="#detalle" class="nav__link">Gastos</a>
+        <a href="#obras" class="nav__link">Obras</a>
+        <a href="#cierre" class="nav__link">Cierre</a>
+      </nav>
+      <div class="topbar__actions">
+        <button class="icon-btn" id="btnQrTop" type="button" aria-label="Mostrar código QR para compartir" title="Compartir con QR">
+          <i data-lucide="qr-code"></i>
+        </button>
+        <button class="btn btn--ghost btn--sm" id="btnPdfTop" type="button">
+          <i data-lucide="download"></i><span>PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO / CABECERA EJECUTIVA -->
+    <section class="hero" id="inicio">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <div class="hero__content reveal">
+          <div class="eyebrow"><i data-lucide="shield-check"></i> Documento oficial · Versión corregida</div>
+          <h1>Informe Preliminar de<br /><span>Gestión Administrativa</span><br />(Enero – Octubre 2026)</h1>
+          <p class="hero__subtitle">Condominio Parque Residencial Terrazas de la Sierra — Edificio Uno, Edificio Dos y Casas</p>
+          <div class="badges">
+            <span class="badge"><i data-lucide="calendar-range"></i> Corte Preliminar Ene–Oct 2026</span>
+            <span class="badge badge--accent"><i data-lucide="badge-check"></i> Versión Corregida y Verificada</span>
+            <span class="badge badge--muted"><i data-lucide="images"></i> 10 bloques · 66 registros</span>
+          </div>
+          <div class="hero__actions">
+            <button class="btn btn--primary" id="btnCambios" type="button">
+              <i data-lucide="git-compare-arrows"></i> Ver Registro de Cambios Aplicados
+            </button>
+            <button class="btn btn--outline" id="btnPdfHero" type="button">
+              <i data-lucide="file-down"></i> Descargar PDF Oficial
+            </button>
+            <button class="btn btn--text" id="btnQrHero" type="button">
+              <i data-lucide="qr-code"></i> Compartir
+            </button>
+          </div>
+          <p class="hero__note"><i data-lucide="info"></i> Vista web de lectura protegida. Para impresión o archivo, utilice únicamente el PDF oficial autorizado.</p>
+        </div>
+        <aside class="hero__panel reveal" aria-label="Indicadores del corte">
+          <div class="panel-head">
+            <span class="panel-head__dot"></span>
+            <div>
+              <strong>Panel ejecutivo</strong>
+              <small>Corte preliminar verificado</small>
+            </div>
+          </div>
+          <div class="hero-mini-grid">
+            <div class="hero-mini">
+              <span>Superávit Ene–Sep</span>
+              <strong>+486.350,19 <small>Bs.</small></strong>
+            </div>
+            <div class="hero-mini">
+              <span>Sumatoria Ene–Oct</span>
+              <strong>$50.405,32</strong>
+            </div>
+            <div class="hero-mini">
+              <span>Bloques de obras</span>
+              <strong>10 <small>/ 66 fotos</small></strong>
+            </div>
+            <div class="hero-mini">
+              <span>Puntos verificados</span>
+              <strong>05 <small>actualizados</small></strong>
+            </div>
+          </div>
+          <div class="hero-panel-foot">
+            <i data-lucide="lock-keyhole"></i>
+            <span>Consolidado general Ene–Sep · Relación detallada Ene–Oct</span>
+          </div>
+        </aside>
+      </div>
+      <div class="container scroll-hint"><i data-lucide="chevron-down"></i> Desplácese para explorar</div>
+    </section>
+
+    <!-- 2. VERIFICACIÓN Y CONTROL DE CAMBIOS -->
+    <section class="section" id="verificacion">
+      <div class="container">
+        <header class="section-head reveal">
+          <div>
+            <span class="section-kicker">Control de calidad documental</span>
+            <h2>Panel de Verificación y Cambios Aplicados</h2>
+            <p>Cinco ajustes verificados respecto de la versión preliminar anterior. Cada punto quedó reflejado en el PDF oficial corregido y en esta vista ejecutiva.</p>
+          </div>
+          <button class="btn btn--outline btn--sm" id="btnCambiosInline" type="button">
+            <i data-lucide="scroll-text"></i> Ver detalle completo
+          </button>
+        </header>
+        <div class="changes-grid" id="changesGrid"></div>
+        <div class="verify-strip reveal">
+          <div class="verify-strip__icon"><i data-lucide="circle-check-big"></i></div>
+          <div>
+            <strong>Verificación completada</strong>
+            <p>Denominación, trazabilidad de la partida extraordinaria, terminología eléctrica, redacción y delimitación del corte se encuentran consistentes en todo el documento.</p>
+          </div>
+          <span class="sealed"><i data-lucide="stamp"></i> SELLADO 2026</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. RESUMEN FINANCIERO -->
+    <section class="section section--alt" id="financiero">
+      <div class="container">
+        <header class="section-head reveal">
+          <div>
+            <span class="section-kicker">01 · Resumen financiero general</span>
+            <h2>Doble expresión monetaria: Bolívares y dólares</h2>
+            <p>Consolidado general de enero a septiembre de 2026 y relación mensual detallada en dólares hasta octubre (sin cierre general en Bs. para ese mes).</p>
+          </div>
+          <span class="source-tag"><i data-lucide="database"></i> Fuente: Ingreso-Gastos Generales 2026.xlsx</span>
+        </header>
+
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="card chart-card reveal">
+          <div class="card__head">
+            <div>
+              <h3>Evolución mensual de ingresos vs. gastos</h3>
+              <p>Bolívares · Enero – Septiembre 2026</p>
+            </div>
+            <span class="legend-inline"><span class="dot dot--green"></span> Ingresos <span class="dot dot--terra"></span> Gastos cons.</span>
+          </div>
+          <div class="chart-wrap"><canvas id="chartIngresosGastos" aria-label="Gráfico de barras de ingresos y gastos en bolívares"></canvas></div>
+          <div class="card__foot"><i data-lucide="trending-down"></i> Meses con déficit: <strong>marzo, julio y agosto</strong> · Superávit acumulado +486.350,19 Bs.</div>
+        </div>
+
+        <div class="card table-card reveal">
+          <div class="card__head table-card__head">
+            <div>
+              <h3>Cuadro 1.1 · Consolidado financiero</h3>
+              <p>Enero – Octubre 2026 · Ene–Sep en Bs. / Ene–Oct en $</p>
+            </div>
+            <div class="table-tools">
+              <label class="search"><i data-lucide="search"></i><input id="searchC1" type="search" placeholder="Buscar mes…" aria-label="Buscar mes en cuadro 1.1" /></label>
+              <label class="select-wrap"><i data-lucide="filter"></i><select id="trimestreC1" aria-label="Filtrar por trimestre">
+                <option value="todos">Todos los trimestres</option>
+                <option value="T1">Trimestre 1 · Ene–Mar</option>
+                <option value="T2">Trimestre 2 · Abr–Jun</option>
+                <option value="T3">Trimestre 3 · Jul–Sep</option>
+                <option value="T4">Trimestre 4 · Oct</option>
+              </select></label>
+            </div>
+          </div>
+          <div class="table-scroll"><table class="data-table" id="tableC1">
+            <thead><tr>
+              <th>Mes</th><th class="num">Ingresos (Bs.)</th><th class="num">Gastos Cons. (Bs.)</th>
+              <th class="num">Sumatoria ($)</th><th class="num">Tasa Impl. (Bs./$)</th>
+              <th class="num">Equiv. Ing. Est. ($)</th><th class="num">Equiv. Gast. ($)</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table></div>
+          <div class="table-meta" id="metaC1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. DETALLE MENSUAL DE GASTOS -->
+    <section class="section" id="detalle">
+      <div class="container">
+        <header class="section-head reveal">
+          <div>
+            <span class="section-kicker">02 · Detalle mensual de gastos</span>
+            <h2>Composición de las planillas mensuales</h2>
+            <p>Cada planilla consolida el subtotal de partidas operativas y mejoras, más 10% de Administración y 30% de Fondo de Reserva.</p>
+          </div>
+        </header>
+
+        <div class="charts-two">
+          <div class="card chart-card reveal">
+            <div class="card__head">
+              <div><h3>Sumatoria total de planillas</h3><p>Dólares · Enero – Octubre 2026</p></div>
+              <span class="big-number">$50.405,32</span>
+            </div>
+            <div class="chart-wrap chart-wrap--short"><canvas id="chartSumatoria" aria-label="Gráfico de línea de sumatoria mensual en dólares"></canvas></div>
+            <div class="card__foot"><i data-lucide="arrow-up-right"></i> Octubre cierra la serie en $5.762,02 acumulando el total del período.</div>
+          </div>
+          <div class="card chart-card reveal">
+            <div class="card__head">
+              <div><h3>Desglose por componente</h3><p>Participación mensual · Subtotal / Admin / Reserva</p></div>
+              <span class="legend-inline legend-inline--wrap">
+                <span><span class="dot dot--green"></span> Partidas 71,4%</span>
+                <span><span class="dot dot--terra"></span> Admin 7,1%</span>
+                <span><span class="dot dot--sand"></span> Reserva 21,4%</span>
+              </span>
+            </div>
+            <div class="chart-wrap chart-wrap--short"><canvas id="chartComponentes" aria-label="Gráfico de barras apiladas por componente"></canvas></div>
+            <div class="card__foot"><i data-lucide="pie-chart"></i> Proporción resultante de aplicar 10% y 30% sobre el subtotal de partidas.</div>
+          </div>
+        </div>
+
+        <div class="card table-card reveal">
+          <div class="card__head table-card__head">
+            <div>
+              <h3>Cuadro 2.1 · Desglose de gastos por componente</h3>
+              <p>Aspectos relevantes registrados en cada mes</p>
+            </div>
+            <div class="table-tools">
+              <label class="search"><i data-lucide="search"></i><input id="searchC2" type="search" placeholder="Ej. coworking, vigilancia, ascensores…" aria-label="Buscar por palabra clave en cuadro 2.1" /></label>
+              <button class="clear-btn" id="clearC2" type="button"><i data-lucide="x"></i> Limpiar</button>
+            </div>
+          </div>
+          <div class="chips" id="chipsC2" aria-label="Filtros rápidos"></div>
+          <div class="table-scroll"><table class="data-table data-table--wide" id="tableC2">
+            <thead><tr>
+              <th>Mes</th><th class="num">Subtotal ($)</th><th class="num">Admin 10%</th>
+              <th class="num">Reserva 30%</th><th class="num">Total ($)</th>
+              <th>Aspectos relevantes registrados en el mes</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table></div>
+          <div class="table-meta" id="metaC2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MEMORIA VISUAL DE OBRAS -->
+    <section class="section" id="obras">
+      <div class="container">
+        <header class="section-head reveal">
+          <div>
+            <span class="section-kicker">03 · Memoria visual de obras</span>
+            <h2>Antes, durante y después</h2>
+            <p>Catálogo íntegro de las intervenciones registradas en los 10 bloques del informe. Todas las fotografías proceden del PDF oficial.</p>
+          </div>
+          <span class="source-tag"><i data-lucide="camera"></i> 66 registros fotográficos</span>
+        </header>
+
+        <div class="gallery-controls reveal" role="group" aria-label="Filtros de galería">
+          <label class="select-wrap select-wrap--big">
+            <i data-lucide="layers-3"></i>
+            <select id="filterBloque" aria-label="Filtrar por bloque">
+              <option value="todos">Todos los bloques (10)</option>
+            </select>
+          </label>
+          <div class="segmented" id="filterEstado" role="group" aria-label="Filtrar por estado">
+            <button class="seg active" data-estado="Todos" type="button">Todos</button>
+            <button class="seg" data-estado="Antes" type="button">Antes</button>
+            <button class="seg" data-estado="Durante" type="button">Durante</button>
+            <button class="seg" data-estado="Después" type="button">Después</button>
+          </div>
+          <span class="gallery-count" id="galleryCount"></span>
+        </div>
+
+        <div id="galleryRoot"></div>
+      </div>
+    </section>
+
+    <!-- 6. PROYECCIONES Y CIERRE -->
+    <section class="section section--alt" id="cierre">
+      <div class="container">
+        <header class="section-head reveal">
+          <div>
+            <span class="section-kicker">04 · Proyecciones y cierre final pendiente</span>
+            <h2>Lo que falta para el informe anual 2026</h2>
+            <p>El presente informe abarca estrictamente enero – octubre de 2026. Quedan únicamente pendientes por incorporar noviembre y diciembre para completar el ciclo contable.</p>
+          </div>
+          <span class="badge badge--accent"><i data-lucide="clock-3"></i> Cierre preliminar vigente</span>
+        </header>
+        <div class="closing-grid" id="closingGrid"></div>
+
+        <div class="callout reveal">
+          <div class="callout__icon"><i data-lucide="triangle-alert"></i></div>
+          <div>
+            <strong>Nota de trazabilidad de la partida extraordinaria</strong>
+            <p>El ingreso proviene de la recuperación, vía demanda/gestión de cobro, de una deuda de condominio de un propietario (aprox. $4.000, monto por confirmar). No corresponde a cuotas ordinarias y se resguardó en USDT para preservar su valor frente a la devaluación. El monto exacto, el detalle ejecutado y el destino del remanente quedan sujetos a confirmación de la administración.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <strong>Parque Residencial Terrazas de la Sierra</strong>
+        <p>Informe Preliminar de Gestión Administrativa · Enero – Octubre 2026</p>
+      </div>
+      <div class="footer__links">
+        <button type="button" id="btnPdfFooter"><i data-lucide="file-down"></i> PDF oficial</button>
+        <button type="button" id="btnQrFooter"><i data-lucide="qr-code"></i> Compartir</button>
+      </div>
+      <small>Versión web verificada · Vista protegida contra impresión directa</small>
+    </div>
+  </footer>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <i data-lucide="shield-alert"></i><span id="toastText"></span>
+  </div>
+
+  <!-- MODAL: REGISTRO DE CAMBIOS -->
+  <div class="modal" id="modalCambios" role="dialog" aria-modal="true" aria-labelledby="modalCambiosTitle" hidden>
+    <div class="modal__backdrop" data-close="modalCambios"></div>
+    <div class="modal__panel modal__panel--wide">
+      <div class="modal__head">
+        <div>
+          <span class="section-kicker">Control de versiones</span>
+          <h2 id="modalCambiosTitle">Registro de cambios aplicados</h2>
+          <p>Comparativa respecto de la versión preliminar anterior · 5 puntos verificados</p>
+        </div>
+        <button class="icon-btn" type="button" data-close="modalCambios" aria-label="Cerrar"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal__body" id="modalCambiosBody"></div>
+      <div class="modal__foot">
+        <button class="btn btn--primary btn--sm" type="button" data-close="modalCambios"><i data-lucide="check"></i> Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: QR -->
+  <div class="modal" id="modalQR" role="dialog" aria-modal="true" aria-labelledby="modalQrTitle" hidden>
+    <div class="modal__backdrop" data-close="modalQR"></div>
+    <div class="modal__panel modal__panel--qr">
+      <div class="modal__head">
+        <div>
+          <span class="section-kicker">Acceso rápido móvil</span>
+          <h2 id="modalQrTitle">Compartir este informe</h2>
+          <p>Escanee el código desde su teléfono para abrir esta vista.</p>
+        </div>
+        <button class="icon-btn" type="button" data-close="modalQR" aria-label="Cerrar"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal__body qr-body">
+        <div class="qr-frame"><div id="qrcode"></div></div>
+        <p class="qr-url" id="qrUrl"></p>
+        <p class="qr-warning" id="qrWarning" hidden><i data-lucide="triangle-alert"></i> URL local de prueba: configure <code>CONFIG.publicUrl</code> con la dirección pública antes de compartir este QR.</p>
+        <div class="qr-actions">
+          <button class="btn btn--forest btn--sm" id="btnCopyUrl" type="button"><i data-lucide="copy"></i> Copiar enlace</button>
+        </div>
+        <p class="qr-hint"><i data-lucide="smartphone"></i> <span id="qrHintText">El QR apunta a la dirección actual de esta página.</span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visor de fotografías" hidden>
+    <div class="lightbox__backdrop" data-close="lightbox"></div>
+    <button class="lightbox__close icon-btn" type="button" data-close="lightbox" aria-label="Cerrar visor"><i data-lucide="x"></i></button>
+    <button class="lightbox__nav lightbox__nav--prev" id="lbPrev" type="button" aria-label="Foto anterior"><i data-lucide="chevron-left"></i></button>
+    <figure class="lightbox__figure">
+      <img id="lbImage" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" draggable="false" oncontextmenu="return false" />
+      <figcaption>
+        <div><strong id="lbTitle"></strong><span id="lbBlock"></span></div>
+        <span class="lightbox__counter" id="lbCounter"></span>
+      </figcaption>
+    </figure>
+    <button class="lightbox__nav lightbox__nav--next" id="lbNext" type="button" aria-label="Foto siguiente"><i data-lucide="chevron-right"></i></button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
