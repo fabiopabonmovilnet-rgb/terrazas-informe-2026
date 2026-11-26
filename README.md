@@ -2,6 +2,8 @@
 
 Aplicación web estática (sin build) con el Informe Preliminar de Gestión Administrativa (Enero–Octubre 2026) del Condominio Parque Residencial Terrazas de la Sierra.
 
+**Repositorio público:** https://github.com/fabiopabonmovilnet-rgb/terrazas-informe-2026
+
 ## Estructura
 
 ```
