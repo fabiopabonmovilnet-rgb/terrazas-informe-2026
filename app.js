@@ -9,7 +9,7 @@ const CONFIG = {
   allowPdfDownload: true,
   // Si se deja vacío, el QR apunta a window.location.href.
   // En producción conviene fijar la URL pública (Netlify/Vercel) para compartirlo.
-  publicUrl: "",
+  publicUrl: "https://fabiopabonmovilnet-rgb.github.io/terrazas-informe-2026/",
   protectedMessage:
     "Vista protegida contra impresión directa. Utilice el enlace oficial autorizado para descargar el PDF",
 };
