@@ -5,7 +5,7 @@
 
 /* Configuración configurable del despliegue */
 const CONFIG = {
-  pdfUrl: "./Informe Preliminar Gestion Terrazas de la Sierra 2026 - corregido.pdf",
+  pdfUrl: "./Informe Preliminar Gestion Terrazas de la Sierra 2026 - actualizado diciembre.pdf",
   allowPdfDownload: true,
   // Si se deja vacío, el QR apunta a window.location.href.
   // En producción conviene fijar la URL pública (Netlify/Vercel) para compartirlo.
@@ -85,9 +85,9 @@ const CHANGES = [
     title: "Estado de cierre anual",
     tag: "Sección 4 · Proyecciones",
     short:
-      "Relación detallada de gastos en dólares completada hasta diciembre de 2026; pendientes el consolidado general en Bs. de Oct–Dic, la partida en USDT y la cobranza por inmueble.",
+      "Consolidado general en Bs. actualizado hasta noviembre y planilla de gastos en $ de diciembre; quedan pendientes la planilla de noviembre y el cierre en Bs. de diciembre.",
     detail:
-      'Se amplió el corte de la relación detallada de gastos a <strong>enero – diciembre de 2026</strong> (consolidado general en Bs. Ene–Sep; detalle en $ Ene–Dic), incorporando noviembre y diciembre en los cuadros y gráficos con la fórmula estándar (<strong>Subtotal + 10% Admin + 30% Reserva</strong>). La sumatoria asciende a <strong>$62.494,86</strong>. Quedan pendientes: consolidado general en Bs. de octubre, noviembre y diciembre; confirmar el monto exacto y soporte contable de la recuperación de deuda en USDT (~$4.000) aplicada al inversor solar (13/11/2026) y el destino del remanente; desglose individual de cobranza/morosidad por inmueble; y la cuota 4/4 del Coworking ($632,09) en enero 2027.',
+      'Se actualizó el corte a <strong>enero – diciembre de 2026</strong>: consolidado general en Bs. hasta <strong>noviembre</strong> (ingresos 30.671.878,24 Bs., gastos 25.521.343,18 Bs., superávit +5.150.535,06 Bs.) y relación detallada en $ de enero–octubre y diciembre (<strong>$56.772,11</strong>), con la planilla de noviembre aún pendiente. Se documentó el ingreso récord de octubre (7.176.188,14 Bs.), la validación pendiente del porcentaje de Fondo de Reserva en el aviso de cobro de diciembre (figura 30%, el cálculo por inmueble equivale a 20%) y los pendientes para el informe final.',
   },
 ];
 
@@ -95,28 +95,28 @@ const CHANGES = [
 const KPIS = [
   {
     label: "Ingresos Acumulados",
-    period: "Ene – Sep 2026",
-    target: 19636289.75,
+    period: "Ene – Nov 2026",
+    target: 30671878.24,
     prefix: "",
     suffix: " Bs.",
-    sub: 'Equivalencia estimada: <strong>~$46.209,60</strong>',
+    sub: 'Equivalencia estimada: <strong>~$58.649,04</strong> (Ene–Oct)',
     icon: "wallet",
     accent: false,
   },
   {
     label: "Gastos Consolidados",
-    period: "Ene – Sep 2026",
-    target: 19149939.56,
+    period: "Ene – Nov 2026",
+    target: 25521343.18,
     prefix: "",
     suffix: " Bs.",
-    sub: "9 meses consolidados en el general",
+    sub: "11 meses consolidados en el general",
     icon: "receipt-text",
     accent: false,
   },
   {
     label: "Superávit Acumulado",
-    period: "Ene – Sep 2026",
-    target: 486350.19,
+    period: "Ene – Nov 2026",
+    target: 5150535.06,
     prefix: "+",
     suffix: " Bs.",
     sub: "Déficit mensual: <strong>marzo, julio y agosto</strong>",
@@ -126,10 +126,10 @@ const KPIS = [
   {
     label: "Gastos Mensuales en Dólares",
     period: "Ene – Dic 2026",
-    target: 62494.86,
+    target: 56772.11,
     prefix: "$",
     suffix: "",
-    sub: "Sumatoria total de planillas (12 meses)",
+    sub: "Sumatoria de planillas (Ene–Oct y Dic; nov. pendiente)",
     icon: "circle-dollar-sign",
     accent: false,
   },
@@ -146,8 +146,8 @@ const CUADRO1 = [
   { mes: "Julio", ing: 2836021.49, gas: 3098253.69, sum: 5241.36, tasa: 591.12, ingUsd: 4797.74, gasUsd: 5241.36, tri: "T3", deficit: true },
   { mes: "Agosto", ing: 3391890.24, gas: 3457053.71, sum: 6023.98, tasa: 573.88, ingUsd: 5910.43, gasUsd: 6023.98, tri: "T3", deficit: true },
   { mes: "Septiembre", ing: 3181332.28, gas: 2923337.55, sum: 4866.29, tasa: 600.73, ingUsd: 5295.75, gasUsd: 4866.29, tri: "T3" },
-  { mes: "Octubre", ing: null, gas: null, sum: 5762.02, tasa: null, ingUsd: null, gasUsd: 5762.02, tri: "T4" },
-  { mes: "Noviembre", ing: null, gas: null, sum: 5722.75, tasa: null, ingUsd: null, gasUsd: 5722.75, tri: "T4" },
+  { mes: "Octubre", ing: 7176188.14, gas: 3324072.77, sum: 5762.02, tasa: 576.89, ingUsd: 12439.44, gasUsd: 5762.02, tri: "T4" },
+  { mes: "Noviembre", ing: 3859400.35, gas: 3047330.85, sum: null, tasa: null, ingUsd: null, gasUsd: null, tri: "T4", pending: true },
   { mes: "Diciembre", ing: null, gas: null, sum: 6366.79, tasa: null, ingUsd: null, gasUsd: 6366.79, tri: "T4" },
 ];
 
@@ -194,18 +194,18 @@ const CUADRO2 = [
     aspects: "Servicios, vigilancia ($988,00 x2), gas Edif. 1 y 2 ($205,00 y $130,00), jardinería ($350,00), CANTV/internet/chip ($52,27), contabilidad/conciliación sep, Equipamiento Coworking cuota 1/4 sobre $2.528,35 ($632,09), feriados vigilancia/mantenimiento ($110,00), respaldo PC oficina adm ($30,00).",
   },
   {
-    mes: "Noviembre", sub: 4087.68, admin: 408.77, reserva: 1226.30, total: 5722.75,
-    aspects: "Servicios, vigilancia ($988,00 x2), jardinería ($350,00), gas Edif. 1 ($0,00), ascensor Edif. 1 ($40,00), agua Edif. 1 ($172,37), CANTV/internet/chip ($52,15), contabilidad sep ($30,00), conciliación oct ($111,09), diferencial cambiario ($61,10), Equipamiento Coworking cuota 2/4 ($632,09), reemplazo/reparación PC oficina adm ($140,00), reparación tubería 4\" y reflectores área casas ($100,00), materiales garita/baño ($75,33), módem/router y radios vigilancia ($66,75), bombillos áreas comunes ($88,00), publicación convocatoria asamblea ($20,00).",
+    mes: "Noviembre", sub: null, admin: null, reserva: null, total: null, pending: true,
+    aspects: "Relación de gastos en $ de noviembre aún no recibida. El consolidado en Bs. sí incluye noviembre (Cuadro 1.1). Por secuencia, corresponde a la cuota 2/4 del Equipamiento Coworking.",
   },
   {
     mes: "Diciembre", sub: 4547.71, admin: 454.77, reserva: 1364.31, total: 6366.79,
-    aspects: "Servicios, vigilancia ($988,00 x2), jardinería ($350,00), gas Edif. 1 ($190,00), agua Edif. 1 ($166,24), CANTV/internet/chip ($59,37), contabilidad nov ($30,00), conciliación nov ($52,52), diferencial cambiario ($47,95), Equipamiento Coworking cuota 3/4 ($632,09), Asamblea de Copropietarios e inauguración Coworking ($349,81), retroactivo salarial mantenimiento ($200,00), productos limpieza Don Villa ($162,68), almuerzo navideño personal ($156,00).",
+    aspects: "Servicios (agua áreas comunes $6,93, electricidad $85,64, relleno sanitario $7,48), vigilancia/mantenimiento ($988,00 x2), jardinería ($350,00), motor portón ($30,00), CANTV garita/internet Edf. ADM/chip portón ($59,37), contabilidad nov ($30,00), sistema de bombas ($15,00), asesor legal ($30,00), conciliación bancaria nov ($52,52), Equipamiento Coworking cuota 3/4 ($632,09), diferencial cambiario ($47,95), asamblea de copropietarios e inauguración del Coworking ($349,81), retroactivo salarial personal de mantenimiento ($200,00), productos de limpieza ($162,68), almuerzo navideño del personal ($156,00). Gastos comunes Edif. 1: agua ($166,24), gas ($190,00), ascensores ($0,00).",
   },
 ];
 
-/* Totales acumulados del corte Ene–Dic (calculados sobre el agregado; el redondeo
-   mensual de cada renglón puede diferir en $0,01 de la suma de columnas) */
-const TOTALES_C2 = { sub: 44639.19, admin: 4463.92, reserva: 13391.76, total: 62494.86 };
+/* Totales acumulados de las planillas recibidas (Ene–Oct y Dic; noviembre pendiente).
+   El redondeo mensual puede diferir en $0,01 de la suma de columnas. */
+const TOTALES_C2 = { sub: 40551.51, admin: 4055.14, reserva: 12165.46, total: 56772.11 };
 
 /* ---------- Bloques de la memoria visual ---------- */
 const BLOCKS = [
@@ -262,7 +262,7 @@ const BLOCKS = [
     b: 9, count: 18,
     title: "Construcción de coworking",
     before: "Área sin habilitar como espacio colaborativo ni equipada con mobiliario o señalización visible de coworking.",
-    after: "Espacio de coworking inaugurado en diciembre de 2026 durante la Asamblea de Copropietarios. Se han ejecutado 3 de 4 cuotas del equipamiento ($1.896,27 sobre $2.528,35), quedando pendiente la cuota 4/4 ($632,09) para el próximo ciclo.",
+    after: "Espacio de coworking en desarrollo/consolidación con acondicionamiento, instalación de aviso identificativo y equipamiento progresivo al servicio de la comunidad.",
   },
   {
     b: 10, count: 4,
@@ -346,49 +346,50 @@ const PHOTOS = [
 const CLOSING = [
   {
     icon: "calendar-check",
-    title: "Consolidado general en Bs. de Oct–Dic",
+    title: "Cierre contable de noviembre y diciembre",
     tag: "Consolidado general",
     items: [
-      "Añadir los ingresos y gastos generales de octubre, noviembre y diciembre en Bolívares tan pronto la administradora los emita.",
-      "El cuadro mensual en dólares ya registra las sumatorias de octubre ($5.762,02), noviembre ($5.722,75) y diciembre ($6.366,79).",
-      "Mantener la doble expresión monetaria con tasa implícita y equivalencia estimada.",
+      "Incorporar la planilla de gastos en $ de noviembre (incluye, por secuencia, la cuota 2/4 del Equipamiento Coworking).",
+      "Añadir los ingresos/gastos generales de diciembre en Bolívares tan pronto la administradora los emita.",
+      "Validar el porcentaje de Fondo de Reserva aplicado en el aviso de cobro de diciembre (figura 30%, el cálculo por inmueble equivale a 20%).",
+      "Confirmar la composición del ingreso de octubre (7.176.188,14 Bs.), el más alto del año.",
     ],
   },
   {
     icon: "wallet",
-    title: "Confirmación de la partida en USDT",
-    tag: "Inversor solar",
+    title: "Registro del sistema de inversor solar",
+    tag: "USDT · Recuperación de deuda",
     items: [
-      "Confirmar el monto exacto y el soporte contable de la recuperación de deuda en USDT (~$4.000) aplicada al inversor solar instalado el 13/11/2026.",
-      "Precisar el destino del remanente resguardado en USDT y las compras previstas: lámparas de emergencia y protectores trifásicos.",
-      "Registrar contablemente el sistema de inversor solar (respaldo eléctrico).",
-    ],
-  },
-  {
-    icon: "users",
-    title: "Cobranza y morosidad por inmueble",
-    tag: "Trazabilidad",
-    items: [
-      "Mantener la acotación de la visión general de cobranza hasta recibir el histórico detallado.",
-      "Incorporar el desglose individual de cobranza y morosidad por unidad, propietario e inquilino cuando la fuente esté disponible.",
+      "Origen: recuperación vía demanda/gestión de cobro de una deuda de condominio de un propietario (aprox. $4.000, monto por confirmar), resguardada en USDT y no correspondiente a cuotas ordinarias.",
+      "Aplicación: con estos recursos se cubrió la instalación del sistema de inversor solar (respaldo eléctrico), registrada fotográficamente el 13/11/2026.",
+      "Quedan compras previstas (lámparas de emergencia y protectores trifásicos) y un remanente cuyo destino está por definir; el detalle en USDT queda sujeto a confirmación.",
     ],
   },
   {
     icon: "sparkles",
-    title: "Cuota 4/4 del equipamiento Coworking",
-    tag: "Coworking · Enero 2027",
+    title: "Compromisos en curso: Coworking",
+    tag: "Equipamiento y asamblea",
     items: [
-      "Ejecutar la cuota pendiente 4/4 ($632,09 sobre $2.528,35) durante enero de 2027.",
-      "Dejar constancia de la inauguración del espacio en diciembre de 2026 durante la Asamblea de Copropietarios.",
+      "Equipamiento del área de Coworking ($2.528,35 en cuatro cuotas de $632,09): cuota 1/4 en octubre, 3/4 en diciembre; resta la cuota 4/4 prevista para la próxima planilla.",
+      "Coworking inaugurado en la asamblea de copropietarios de diciembre ($349,81 en proyector, sillas y barbacoa).",
+    ],
+  },
+  {
+    icon: "users",
+    title: "Cobranza detallada por unidad",
+    tag: "Trazabilidad",
+    items: [
+      "Mantener la acotación de la visión general de cobranza hasta recibir el histórico detallado por unidad/propietario/inquilino.",
+      "Incorporar el desglose de cobranza y morosidad cuando la fuente esté disponible.",
     ],
   },
   {
     icon: "target",
-    title: "Metas y proyectos 2027",
+    title: "Metas y proyectos del próximo período",
     tag: "Planificación",
     items: [
-      "Consolidar e integrar la sección de metas del próximo período.",
-      "Incluir proyectos con fechas estimadas e inversiones prioritarias planificadas para 2027.",
+      "Consolidar e integrar la sección de metas.",
+      "Incluir proyectos con fechas estimadas e inversiones prioritarias planificadas para el próximo año.",
     ],
   },
 ];
@@ -471,10 +472,10 @@ function renderC1() {
       <td class="month-name">${m.mes}</td>
       <td class="num">${m.ing === null ? '<span class="muted-cell">Sin cierre gral.</span>' : fmtBs(m.ing)}</td>
       <td class="num">${m.gas === null ? '<span class="muted-cell">Sin cierre gral.</span>' : fmtBs(m.gas)}</td>
-      <td class="num"><strong>${fmtUsd(m.sum)}</strong></td>
+      <td class="num">${m.sum === null ? '<span class="muted-cell">Planilla pend.</span>' : `<strong>${fmtUsd(m.sum)}</strong>`}</td>
       <td class="num">${m.tasa === null ? '<span class="muted-cell">N/A</span>' : fmtNumber(m.tasa)}</td>
-      <td class="num">${m.ingUsd === null ? '<span class="muted-cell">Pendiente cierre</span>' : fmtUsd(m.ingUsd)}</td>
-      <td class="num">${fmtUsd(m.gasUsd)}</td>
+      <td class="num">${m.ingUsd === null ? '<span class="muted-cell">Pendiente</span>' : fmtUsd(m.ingUsd)}</td>
+      <td class="num">${m.gasUsd === null ? '<span class="muted-cell">Planilla pend.</span>' : fmtUsd(m.gasUsd)}</td>
     </tr>`
   );
 
@@ -482,18 +483,18 @@ function renderC1() {
     rows.push(`
       <tr class="is-total">
         <td>Total acumulado</td>
-        <td class="num">${fmtBs(19636289.75)}</td>
-        <td class="num">${fmtBs(19149939.56)}</td>
-        <td class="num">${fmtUsd(62494.86)}</td>
+        <td class="num">${fmtBs(30671878.24)}</td>
+        <td class="num">${fmtBs(25521343.18)}</td>
+        <td class="num">${fmtUsd(56772.11)}</td>
         <td class="num">—</td>
-        <td class="num">~$46.209,60</td>
-        <td class="num">${fmtUsd(62494.86)}</td>
+        <td class="num">~$58.649,04</td>
+        <td class="num">${fmtUsd(56772.11)}</td>
       </tr>`);
   }
   tbody.innerHTML = rows.join("");
   $("#metaC1").innerHTML = `
     <span>Mostrando <strong>${filtrados.length}</strong> de ${CUADRO1.length} meses${tri === "todos" ? " + total acumulado" : ""}</span>
-    <span>Totales en Bs.: Ene–Sep · Totales en $: Ene–Dic</span>`;
+    <span>Totales Bs.: Ene–Nov · Totales $: Ene–Oct y Dic</span>`;
 }
 
 function renderC2() {
@@ -504,7 +505,14 @@ function renderC2() {
   $("#tableC2 tbody").innerHTML = filtrados.length
     ? filtrados
         .map(
-          (m) => `
+          (m) => m.pending
+            ? `
+      <tr>
+        <td class="month-name">${m.mes}</td>
+        <td class="num muted-cell" colspan="4">Planilla pendiente</td>
+        <td class="aspects">${highlight(m.aspects, term)}</td>
+      </tr>`
+            : `
       <tr>
         <td class="month-name">${m.mes}</td>
         <td class="num">${fmtUsd(m.sub)}</td>
@@ -522,8 +530,8 @@ function renderC2() {
       ? TOTALES_C2
       : filtrados.reduce(
           (acc, m) => ({
-            sub: acc.sub + m.sub, admin: acc.admin + m.admin,
-            reserva: acc.reserva + m.reserva, total: acc.total + m.total,
+            sub: acc.sub + (m.sub || 0), admin: acc.admin + (m.admin || 0),
+            reserva: acc.reserva + (m.reserva || 0), total: acc.total + (m.total || 0),
           }),
           { sub: 0, admin: 0, reserva: 0, total: 0 }
         );
@@ -654,18 +662,18 @@ function initCharts() {
   new Chart(document.getElementById("chartIngresosGastos"), {
     type: "bar",
     data: {
-      labels: mesesCortos.slice(0, 9),
+      labels: mesesCortos.slice(0, 11),
       datasets: [
         {
           label: "Ingresos",
-          data: CUADRO1.slice(0, 9).map((m) => m.ing),
+          data: CUADRO1.slice(0, 11).map((m) => m.ing),
           backgroundColor: "#1B4332",
           borderRadius: 5,
           maxBarThickness: 30,
         },
         {
           label: "Gastos cons.",
-          data: CUADRO1.slice(0, 9).map((m) => m.gas),
+          data: CUADRO1.slice(0, 11).map((m) => m.gas),
           backgroundColor: "#C87D32",
           borderRadius: 5,
           maxBarThickness: 30,
@@ -709,6 +717,7 @@ function initCharts() {
         {
           label: "Sumatoria ($)",
           data: CUADRO1.map((m) => m.sum),
+          spanGaps: false,
           borderColor: "#C87D32",
           backgroundColor: "rgba(200,125,50,.13)",
           pointBackgroundColor: "#fff",
@@ -730,9 +739,14 @@ function initCharts() {
         legend: { display: false },
         tooltip: {
           callbacks: {
-            label: (ctx) => ` Sumatoria: ${fmtUsd(ctx.parsed.y)}`,
+            label: (ctx) =>
+              ctx.parsed.y === null
+                ? " Planilla pendiente"
+                : ` Sumatoria: ${fmtUsd(ctx.parsed.y)}`,
             afterFooter: (items) =>
-              items[0].dataIndex === 11 ? "Total acumulado Ene–Dic: $62.494,86" : "",
+              items[0].dataIndex === 11
+                ? "Total acumulado Ene–Oct y Dic: $56.772,11"
+                : "",
           },
         },
       },
@@ -784,10 +798,14 @@ function initCharts() {
         tooltip: {
           callbacks: {
             label: (ctx) => {
+              if (ctx.parsed.y === null) return ` ${ctx.dataset.label.split(" (")[0]}: sin planilla`;
               const pct = ["71,4", "7,1", "21,4"][ctx.datasetIndex];
               return ` ${ctx.dataset.label.split(" (")[0]}: ${fmtUsd(ctx.parsed.y)} (${pct}%)`;
             },
-            footer: (items) => `Total del mes: ${fmtUsd(items.reduce((s, i) => s + i.parsed.y, 0))}`,
+            footer: (items) =>
+              items.some((i) => i.parsed.y === null)
+                ? "Planilla de noviembre pendiente"
+                : `Total del mes: ${fmtUsd(items.reduce((s, i) => s + i.parsed.y, 0))}`,
           },
         },
       },
@@ -910,7 +928,7 @@ function downloadPdf() {
   }
   const link = document.createElement("a");
   link.href = CONFIG.pdfUrl;
-  link.download = "Informe Preliminar Gestion Terrazas de la Sierra 2026 - corregido.pdf";
+  link.download = "Informe Preliminar Gestion Terrazas de la Sierra 2026 - actualizado diciembre.pdf";
   document.body.appendChild(link);
   link.click();
   link.remove();

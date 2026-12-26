@@ -82,17 +82,17 @@
             <span class="panel-head__dot"></span>
             <div>
               <strong>Panel ejecutivo</strong>
-              <small>Corte anual verificado</small>
+              <small>Corte anual actualizado</small>
             </div>
           </div>
           <div class="hero-mini-grid">
             <div class="hero-mini">
-              <span>Superávit Ene–Sep</span>
-              <strong>+486.350,19 <small>Bs.</small></strong>
+              <span>Superávit Ene–Nov</span>
+              <strong>+5.150.535,06 <small>Bs.</small></strong>
             </div>
             <div class="hero-mini">
-              <span>Sumatoria Ene–Dic</span>
-              <strong>$62.494,86</strong>
+              <span>Sumatoria Ene–Oct y Dic</span>
+              <strong>$56.772,11</strong>
             </div>
             <div class="hero-mini">
               <span>Bloques de obras</span>
@@ -105,7 +105,7 @@
           </div>
           <div class="hero-panel-foot">
             <i data-lucide="lock-keyhole"></i>
-            <span>Consolidado general Ene–Sep · Relación detallada Ene–Dic</span>
+            <span>Consolidado Bs. Ene–Nov · Detalle $ Ene–Oct y Dic</span>
           </div>
         </aside>
       </div>
@@ -130,7 +130,7 @@
           <div class="verify-strip__icon"><i data-lucide="circle-check-big"></i></div>
           <div>
             <strong>Verificación completada</strong>
-            <p>Denominación, trazabilidad de la partida extraordinaria, terminología eléctrica, redacción y delimitación del corte se encuentran consistentes en todo el documento.</p>
+            <p>Denominación, trazabilidad de la partida extraordinaria, terminología eléctrica, redacción y actualización del corte se encuentran consistentes en todo el documento.</p>
           </div>
           <span class="sealed"><i data-lucide="stamp"></i> SELLADO 2026</span>
         </div>
@@ -144,7 +144,7 @@
           <div>
             <span class="section-kicker">01 · Resumen financiero general</span>
             <h2>Doble expresión monetaria: Bolívares y dólares</h2>
-            <p>Consolidado general de enero a septiembre de 2026 y relación mensual detallada en dólares de enero a diciembre (sin cierre general en Bs. para octubre, noviembre y diciembre).</p>
+            <p>Consolidado general de enero a noviembre de 2026 en Bolívares y relación mensual detallada en dólares de enero a octubre y diciembre (planilla de noviembre pendiente y cierre general en Bs. de diciembre pendiente).</p>
           </div>
           <span class="source-tag"><i data-lucide="database"></i> Fuente: Ingreso-Gastos Generales 2026.xlsx</span>
         </header>
@@ -155,19 +155,19 @@
           <div class="card__head">
             <div>
               <h3>Evolución mensual de ingresos vs. gastos</h3>
-              <p>Bolívares · Enero – Septiembre 2026</p>
+              <p>Bolívares · Enero – Noviembre 2026</p>
             </div>
             <span class="legend-inline"><span class="dot dot--green"></span> Ingresos <span class="dot dot--terra"></span> Gastos cons.</span>
           </div>
           <div class="chart-wrap"><canvas id="chartIngresosGastos" aria-label="Gráfico de barras de ingresos y gastos en bolívares"></canvas></div>
-          <div class="card__foot"><i data-lucide="trending-down"></i> Meses con déficit: <strong>marzo, julio y agosto</strong> · Superávit acumulado +486.350,19 Bs.</div>
+          <div class="card__foot"><i data-lucide="trending-down"></i> Meses con déficit: <strong>marzo, julio y agosto</strong> · Octubre y noviembre cerraron con superávit de 3.852.115,37 Bs. y 812.069,50 Bs. · Superávit acumulado +5.150.535,06 Bs.</div>
         </div>
 
         <div class="card table-card reveal">
           <div class="card__head table-card__head">
             <div>
               <h3>Cuadro 1.1 · Consolidado financiero</h3>
-              <p>Enero – Diciembre 2026 · Ene–Sep en Bs. / Ene–Dic en $</p>
+              <p>Enero – Diciembre 2026 · Bs. Ene–Nov / $ Ene–Oct y Dic</p>
             </div>
             <div class="table-tools">
               <label class="search"><i data-lucide="search"></i><input id="searchC1" type="search" placeholder="Buscar mes…" aria-label="Buscar mes en cuadro 1.1" /></label>
@@ -189,6 +189,8 @@
             <tbody></tbody>
           </table></div>
           <div class="table-meta" id="metaC1"></div>
+          <p class="table-note">Observación sobre octubre: los ingresos de octubre (7.176.188,14 Bs.) son los más altos del año, más del doble de septiembre y unas 3,3 veces el promedio mensual de enero a septiembre. Se recomienda que la administración confirme la composición de este ingreso (por ejemplo, si incluye cobros extraordinarios o cuotas atrasadas), ya que explica la mayor parte del superávit acumulado.</p>
+          <p class="table-note table-note--muted">Alcance de los totales: ingresos y gastos en Bs. corresponden a Ene–Nov; Sumatoria y Equiv. Gast. ($) a Ene–Oct y Dic (planilla de noviembre pendiente); Equiv. Ing. Est. (~$58.649,04) a Ene–Oct.</p>
         </div>
       </div>
     </section>
@@ -207,11 +209,11 @@
         <div class="charts-two">
           <div class="card chart-card reveal">
             <div class="card__head">
-              <div><h3>Sumatoria total de planillas</h3><p>Dólares · Enero – Diciembre 2026</p></div>
-              <span class="big-number">$62.494,86</span>
+              <div><h3>Sumatoria total de planillas</h3><p>Dólares · Enero – Diciembre 2026 (nov. sin planilla)</p></div>
+              <span class="big-number">$56.772,11</span>
             </div>
             <div class="chart-wrap chart-wrap--short"><canvas id="chartSumatoria" aria-label="Gráfico de línea de sumatoria mensual en dólares"></canvas></div>
-            <div class="card__foot"><i data-lucide="arrow-up-right"></i> Diciembre cierra la serie en $6.366,79 acumulando el total del período.</div>
+            <div class="card__foot"><i data-lucide="arrow-up-right"></i> Diciembre cierra la serie en $6.366,79; noviembre queda sin planilla en $ y el acumulado del período es $56.772,11.</div>
           </div>
           <div class="card chart-card reveal">
             <div class="card__head">
@@ -248,8 +250,8 @@
             <tbody></tbody>
           </table></div>
           <div class="table-meta" id="metaC2"></div>
-          <p class="table-note">Nota: Los montos de Noviembre y Diciembre provienen de las planillas de liquidación del inmueble 1-2-A (Edificio 1) y mantienen la fórmula estándar del informe (Subtotal + 10% Admin + 30% Reserva). Si existen gastos comunes adicionales de Edificio 2 o Casas no incluidos en esa planilla individual, serán ajustados al recibir el consolidado definitivo.</p>
-          <p class="table-note table-note--muted">Los totales acumulados se calculan sobre el agregado y pueden diferir en $0,01 respecto de la suma de los renglones redondeados.</p>
+          <p class="table-note">Nota sobre la planilla de Diciembre: el monto del mes es de $4.547,71 (gastos generales del urbanismo $4.191,47 + gastos comunes del Edificio 1 $356,24). Los componentes de Administración (10%) y Fondo de Reserva (30%) se calculan con la misma regla del resto del año. En el aviso de cobro por inmueble, el renglón “Fondo de Reserva (30%)” muestra 13,19 sobre 65,94, que equivale al 20% (al 30% serían 19,78); queda por validar con la administración cuál porcentaje se aplicó en diciembre.</p>
+          <p class="table-note table-note--muted">Noviembre: relación de gastos en $ aún no recibida; el consolidado en Bs. sí incluye noviembre (Cuadro 1.1). Los totales acumulados se calculan sobre el agregado y pueden diferir en $0,01 respecto de la suma de los renglones redondeados.</p>
         </div>
       </div>
     </section>
@@ -293,9 +295,9 @@
           <div>
             <span class="section-kicker">04 · Proyecciones y cierre final pendiente</span>
             <h2>Lo que falta para completar el cierre anual 2026</h2>
-            <p>La relación detallada de gastos en dólares ya cubre enero – diciembre de 2026. Quedan pendientes el consolidado general en Bolívares de octubre, noviembre y diciembre, la confirmación de la partida extraordinaria en USDT, el desglose individual de cobranza/morosidad y la cuota 4/4 del Coworking.</p>
+            <p>El presente informe actualiza el consolidado general en Bolívares hasta noviembre de 2026 e incorpora la planilla de gastos en Dólares de diciembre. Para completar el ciclo contable de la gestión anual 2026 quedan pendientes la relación de gastos en $ de noviembre y el cierre general en Bs. de diciembre.</p>
           </div>
-          <span class="badge badge--accent"><i data-lucide="clock-3"></i> Cierre anual en curso</span>
+          <span class="badge badge--accent"><i data-lucide="clock-3"></i> Cierre preliminar vigente</span>
         </header>
         <div class="closing-grid" id="closingGrid"></div>
 

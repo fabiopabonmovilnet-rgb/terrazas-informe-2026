@@ -2,6 +2,8 @@
 
 Aplicación web estática (sin build) con el Informe Preliminar de Gestión Administrativa (Enero–Diciembre 2026) del Condominio Parque Residencial Terrazas de la Sierra.
 
+**Alcance del corte:** consolidado general en Bs. de Enero a Noviembre de 2026; relación detallada en $ de Enero a Octubre y Diciembre de 2026 (planilla de Noviembre pendiente). El PDF descargable es la versión «actualizado diciembre» y coincide con los datos de esta vista web.
+
 **Repositorio público:** https://github.com/fabiopabonmovilnet-rgb/terrazas-informe-2026
 
 ## Estructura
@@ -13,7 +15,7 @@ informe_web/
 ├── app.js                     # datos, gráficos, filtros y CONFIG
 ├── assets/obras/              # 66 fotografías extraídas del PDF
 ├── extracted/                 # texto, figuras y manifest de extracción (auditoría)
-├── Informe Preliminar ...pdf  # copia del PDF oficial para descarga
+├── Informe Preliminar ... actualizado diciembre.pdf  # PDF oficial para descarga
 └── README.md
 ```
 
@@ -35,7 +37,7 @@ Al inicio de `app.js`:
 
 ```js
 const CONFIG = {
-  pdfUrl: "./Informe Preliminar Gestion Terrazas de la Sierra 2026 - corregido.pdf",
+  pdfUrl: "./Informe Preliminar Gestion Terrazas de la Sierra 2026 - actualizado diciembre.pdf",
   allowPdfDownload: true,
 };
 ```
