@@ -85,9 +85,9 @@ const CHANGES = [
     title: "Estado de cierre anual",
     tag: "Sección 4 · Proyecciones",
     short:
-      "Delimitación explícita del corte Enero–Octubre 2026 y lista de pendientes para el cierre final Noviembre–Diciembre 2026.",
+      "Relación detallada de gastos en dólares completada hasta diciembre de 2026; pendientes el consolidado general en Bs. de Oct–Dic, la partida en USDT y la cobranza por inmueble.",
     detail:
-      'Se delimitó explícitamente que el informe abarca <strong>estrictamente enero – octubre de 2026</strong> (consolidado general Ene–Sep; relación detallada Ene–Oct). Se enumeraron los pendientes para el cierre final: cierre de octubre en Bs., registro contable de noviembre y la partida extraordinaria/USDT, cierre de diciembre, cobranza detallada por unidad/propietario/inquilino y metas/proyectos para 2027.',
+      'Se amplió el corte de la relación detallada de gastos a <strong>enero – diciembre de 2026</strong> (consolidado general en Bs. Ene–Sep; detalle en $ Ene–Dic), incorporando noviembre y diciembre en los cuadros y gráficos con la fórmula estándar (<strong>Subtotal + 10% Admin + 30% Reserva</strong>). La sumatoria asciende a <strong>$62.494,86</strong>. Quedan pendientes: consolidado general en Bs. de octubre, noviembre y diciembre; confirmar el monto exacto y soporte contable de la recuperación de deuda en USDT (~$4.000) aplicada al inversor solar (13/11/2026) y el destino del remanente; desglose individual de cobranza/morosidad por inmueble; y la cuota 4/4 del Coworking ($632,09) en enero 2027.',
   },
 ];
 
@@ -125,11 +125,11 @@ const KPIS = [
   },
   {
     label: "Gastos Mensuales en Dólares",
-    period: "Ene – Oct 2026",
-    target: 50405.32,
+    period: "Ene – Dic 2026",
+    target: 62494.86,
     prefix: "$",
     suffix: "",
-    sub: "Sumatoria total de planillas (10 meses)",
+    sub: "Sumatoria total de planillas (12 meses)",
     icon: "circle-dollar-sign",
     accent: false,
   },
@@ -147,6 +147,8 @@ const CUADRO1 = [
   { mes: "Agosto", ing: 3391890.24, gas: 3457053.71, sum: 6023.98, tasa: 573.88, ingUsd: 5910.43, gasUsd: 6023.98, tri: "T3", deficit: true },
   { mes: "Septiembre", ing: 3181332.28, gas: 2923337.55, sum: 4866.29, tasa: 600.73, ingUsd: 5295.75, gasUsd: 4866.29, tri: "T3" },
   { mes: "Octubre", ing: null, gas: null, sum: 5762.02, tasa: null, ingUsd: null, gasUsd: 5762.02, tri: "T4" },
+  { mes: "Noviembre", ing: null, gas: null, sum: 5722.75, tasa: null, ingUsd: null, gasUsd: 5722.75, tri: "T4" },
+  { mes: "Diciembre", ing: null, gas: null, sum: 6366.79, tasa: null, ingUsd: null, gasUsd: 6366.79, tri: "T4" },
 ];
 
 /* ---------- Cuadro 2.1 ---------- */
@@ -191,7 +193,19 @@ const CUADRO2 = [
     mes: "Octubre", sub: 4115.73, admin: 411.57, reserva: 1234.72, total: 5762.02,
     aspects: "Servicios, vigilancia ($988,00 x2), gas Edif. 1 y 2 ($205,00 y $130,00), jardinería ($350,00), CANTV/internet/chip ($52,27), contabilidad/conciliación sep, Equipamiento Coworking cuota 1/4 sobre $2.528,35 ($632,09), feriados vigilancia/mantenimiento ($110,00), respaldo PC oficina adm ($30,00).",
   },
+  {
+    mes: "Noviembre", sub: 4087.68, admin: 408.77, reserva: 1226.30, total: 5722.75,
+    aspects: "Servicios, vigilancia ($988,00 x2), jardinería ($350,00), gas Edif. 1 ($0,00), ascensor Edif. 1 ($40,00), agua Edif. 1 ($172,37), CANTV/internet/chip ($52,15), contabilidad sep ($30,00), conciliación oct ($111,09), diferencial cambiario ($61,10), Equipamiento Coworking cuota 2/4 ($632,09), reemplazo/reparación PC oficina adm ($140,00), reparación tubería 4\" y reflectores área casas ($100,00), materiales garita/baño ($75,33), módem/router y radios vigilancia ($66,75), bombillos áreas comunes ($88,00), publicación convocatoria asamblea ($20,00).",
+  },
+  {
+    mes: "Diciembre", sub: 4547.71, admin: 454.77, reserva: 1364.31, total: 6366.79,
+    aspects: "Servicios, vigilancia ($988,00 x2), jardinería ($350,00), gas Edif. 1 ($190,00), agua Edif. 1 ($166,24), CANTV/internet/chip ($59,37), contabilidad nov ($30,00), conciliación nov ($52,52), diferencial cambiario ($47,95), Equipamiento Coworking cuota 3/4 ($632,09), Asamblea de Copropietarios e inauguración Coworking ($349,81), retroactivo salarial mantenimiento ($200,00), productos limpieza Don Villa ($162,68), almuerzo navideño personal ($156,00).",
+  },
 ];
+
+/* Totales acumulados del corte Ene–Dic (calculados sobre el agregado; el redondeo
+   mensual de cada renglón puede diferir en $0,01 de la suma de columnas) */
+const TOTALES_C2 = { sub: 44639.19, admin: 4463.92, reserva: 13391.76, total: 62494.86 };
 
 /* ---------- Bloques de la memoria visual ---------- */
 const BLOCKS = [
@@ -248,7 +262,7 @@ const BLOCKS = [
     b: 9, count: 18,
     title: "Construcción de coworking",
     before: "Área sin habilitar como espacio colaborativo ni equipada con mobiliario o señalización visible de coworking.",
-    after: "Espacio de coworking en desarrollo/consolidación con acondicionamiento, instalación de aviso identificativo y equipamiento progresivo al servicio de la comunidad.",
+    after: "Espacio de coworking inaugurado en diciembre de 2026 durante la Asamblea de Copropietarios. Se han ejecutado 3 de 4 cuotas del equipamiento ($1.896,27 sobre $2.528,35), quedando pendiente la cuota 4/4 ($632,09) para el próximo ciclo.",
   },
   {
     b: 10, count: 4,
@@ -332,40 +346,40 @@ const PHOTOS = [
 const CLOSING = [
   {
     icon: "calendar-check",
-    title: "Cierre de octubre en Bs.",
+    title: "Consolidado general en Bs. de Oct–Dic",
     tag: "Consolidado general",
     items: [
-      "Añadir los ingresos y gastos generales de octubre en Bolívares tan pronto la administradora los emita.",
-      "El cuadro mensual en dólares ya registra la sumatoria de octubre: $5.762,02.",
+      "Añadir los ingresos y gastos generales de octubre, noviembre y diciembre en Bolívares tan pronto la administradora los emita.",
+      "El cuadro mensual en dólares ya registra las sumatorias de octubre ($5.762,02), noviembre ($5.722,75) y diciembre ($6.366,79).",
       "Mantener la doble expresión monetaria con tasa implícita y equivalencia estimada.",
     ],
   },
   {
     icon: "wallet",
-    title: "Registro de noviembre y partida en USDT",
+    title: "Confirmación de la partida en USDT",
     tag: "Inversor solar",
     items: [
-      "Registrar contablemente la instalación del sistema de inversor solar (respaldo eléctrico) del 13/11/2026.",
-      "Partida extraordinaria por recuperación de deuda de condominio (aprox. $4.000 por confirmar), resguardada en USDT.",
-      "Compras previstas: lámparas de emergencia y protectores trifásicos; remanente por definir.",
-    ],
-  },
-  {
-    icon: "calendar",
-    title: "Cierre de diciembre",
-    tag: "Ciclo anual 2026",
-    items: [
-      "Incorporar el cierre de diciembre para completar el ciclo contable de la gestión anual 2026.",
-      "Consolidar el informe final con el detalle de noviembre y diciembre pendientes en el corte actual.",
+      "Confirmar el monto exacto y el soporte contable de la recuperación de deuda en USDT (~$4.000) aplicada al inversor solar instalado el 13/11/2026.",
+      "Precisar el destino del remanente resguardado en USDT y las compras previstas: lámparas de emergencia y protectores trifásicos.",
+      "Registrar contablemente el sistema de inversor solar (respaldo eléctrico).",
     ],
   },
   {
     icon: "users",
-    title: "Cobranza detallada por unidad",
+    title: "Cobranza y morosidad por inmueble",
     tag: "Trazabilidad",
     items: [
       "Mantener la acotación de la visión general de cobranza hasta recibir el histórico detallado.",
-      "Incorporar el desglose por unidad, propietario e inquilino cuando la fuente esté disponible.",
+      "Incorporar el desglose individual de cobranza y morosidad por unidad, propietario e inquilino cuando la fuente esté disponible.",
+    ],
+  },
+  {
+    icon: "sparkles",
+    title: "Cuota 4/4 del equipamiento Coworking",
+    tag: "Coworking · Enero 2027",
+    items: [
+      "Ejecutar la cuota pendiente 4/4 ($632,09 sobre $2.528,35) durante enero de 2027.",
+      "Dejar constancia de la inauguración del espacio en diciembre de 2026 durante la Asamblea de Copropietarios.",
     ],
   },
   {
@@ -470,16 +484,16 @@ function renderC1() {
         <td>Total acumulado</td>
         <td class="num">${fmtBs(19636289.75)}</td>
         <td class="num">${fmtBs(19149939.56)}</td>
-        <td class="num">${fmtUsd(50405.32)}</td>
+        <td class="num">${fmtUsd(62494.86)}</td>
         <td class="num">—</td>
         <td class="num">~$46.209,60</td>
-        <td class="num">${fmtUsd(50405.32)}</td>
+        <td class="num">${fmtUsd(62494.86)}</td>
       </tr>`);
   }
   tbody.innerHTML = rows.join("");
   $("#metaC1").innerHTML = `
     <span>Mostrando <strong>${filtrados.length}</strong> de ${CUADRO1.length} meses${tri === "todos" ? " + total acumulado" : ""}</span>
-    <span>Totales en Bs.: Ene–Sep · Totales en $: Ene–Oct</span>`;
+    <span>Totales en Bs.: Ene–Sep · Totales en $: Ene–Dic</span>`;
 }
 
 function renderC2() {
@@ -503,13 +517,16 @@ function renderC2() {
         .join("")
     : `<tr><td colspan="6" style="text-align:center;padding:30px;color:var(--muted)">No hay meses que coincidan con «${escapeHtml(term)}».</td></tr>`;
 
-  const totals = filtrados.reduce(
-    (acc, m) => ({
-      sub: acc.sub + m.sub, admin: acc.admin + m.admin,
-      reserva: acc.reserva + m.reserva, total: acc.total + m.total,
-    }),
-    { sub: 0, admin: 0, reserva: 0, total: 0 }
-  );
+  const totals =
+    filtrados.length === CUADRO2.length
+      ? TOTALES_C2
+      : filtrados.reduce(
+          (acc, m) => ({
+            sub: acc.sub + m.sub, admin: acc.admin + m.admin,
+            reserva: acc.reserva + m.reserva, total: acc.total + m.total,
+          }),
+          { sub: 0, admin: 0, reserva: 0, total: 0 }
+        );
   $("#metaC2").innerHTML = `
     <span><strong>${filtrados.length}</strong> de ${CUADRO2.length} meses · Suma visible: ${fmtUsd(totals.total)}</span>
     <span>Subtotal ${fmtUsd(totals.sub)} · Admin ${fmtUsd(totals.admin)} · Reserva ${fmtUsd(totals.reserva)}</span>`;
@@ -632,7 +649,7 @@ function initCharts() {
 
   const grid = { color: "rgba(27,67,50,.08)", drawTicks: false };
   const ticks = { padding: 10 };
-  const mesesCortos = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct"];
+  const mesesCortos = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
 
   new Chart(document.getElementById("chartIngresosGastos"), {
     type: "bar",
@@ -715,7 +732,7 @@ function initCharts() {
           callbacks: {
             label: (ctx) => ` Sumatoria: ${fmtUsd(ctx.parsed.y)}`,
             afterFooter: (items) =>
-              items[0].dataIndex === 9 ? "Total acumulado Ene–Oct: $50.405,32" : "",
+              items[0].dataIndex === 11 ? "Total acumulado Ene–Dic: $62.494,86" : "",
           },
         },
       },
